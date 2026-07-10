@@ -13,7 +13,7 @@ const MONGODB_URI = process.env.MONGODB_URI;
 app.use(
   cors({
     origin: [
-      "https://wardrobe-mowtr1ajn-cacoding1.vercel.app",
+      "wardrobe-six-self.vercel.app",
       "http://localhost:5173",
     ],
     credentials: true,
