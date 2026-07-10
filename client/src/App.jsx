@@ -89,15 +89,22 @@ function SectionLabel({ children }) {
   );
 }
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 async function api(path, options) {
-  const res = await fetch(`/api${path}`, {
-    headers: { "Content-Type": "application/json" },
+  const res = await fetch(`${API_URL}/api${path}`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
     ...options,
   });
-  if (!res.ok) throw new Error(`API error ${res.status} on ${path}`);
+
+  if (!res.ok) {
+    throw new Error(`API error ${res.status} on ${path}`);
+  }
+
   return res.json();
 }
-
 export default function App() {
   const [items, setItems] = useState([]);
   const [logs, setLogs] = useState({});
